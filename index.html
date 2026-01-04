@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursor = aandacht</title>
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --fg:#f2f2f2;
+
+      --blur:16px;
+      --spot:70px;   /* SMALLER focusgebied */
+      --soft:45px;   /* strakkere rand */
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--fg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:760px;
+      margin:0 auto;
+      padding:80px 20px;
+    }
+
+    h1{
+      font: size 35px;
+      font-weight:500;
+      margin-bottom:32px;
+      opacity:0.6;
+    }
+
+    .focus-area{
+      position:relative;
+      --mx:50%;
+      --my:30%;
+    }
+
+    .story{
+      display:grid;
+      gap:22px;
+      font-size:28px;
+    }
+
+    .layer-blur{
+      filter: blur(var(--blur));
+      opacity:0.9;
+    }
+
+    .layer-sharp{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      -webkit-mask-image: radial-gradient(
+        circle at var(--mx) var(--my),
+        rgba(0,0,0,1) 0,
+        rgba(0,0,0,1) var(--spot),
+        rgba(0,0,0,0) calc(var(--spot) + var(--soft))
+      );
+      mask-image: radial-gradient(
+        circle at var(--mx) var(--my),
+        rgba(0,0,0,1) 0,
+        rgba(0,0,0,1) var(--spot),
+        rgba(0,0,0,0) calc(var(--spot) + var(--soft))
+      );
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Tegen het vergeten</h1>
+
+    <div class="focus-area" id="focusArea">
+      <!-- wazige tekst -->
+      <div class="layer-blur">
+        <div class="story">
+         <div>Ik denk dat ik het nog weet.</div>
+          <div>Niet exact, maar als een gevoel.</div>
+          <div>Zodra ik probeer te kijken, verschuift het.</div>
+          <div>Sommige zinnen blijven even hangen.</div>
+          <div>Andere verdwijnen zonder aankondiging.</div>
+          <div>Ik lees trager dan daarnet.</div>
+          <div>Alsof aandacht moeite kost.</div>
+          <div>Warmte, huid, nabijheid.</div>
+          <div>Geen duidelijke beelden.</div>
+          <div>Alleen fragmenten.</div>
+          <div>Wat ik net zag, is al verder weg.</div>
+          <div>Herinneringen laten zich niet vasthouden.</div>
+          <div>Hoe dichter ik kom, hoe vager het wordt.</div>
+          <div>Mijn aandacht schuift verder.</div>
+          <div>Wat ik achterlaat, verdwijnt eerst.</div>
+        </div>
+      </div>
+
+      <!-- scherpe tekst -->
+      <div class="layer-sharp">
+        <div class="story">
+       <div>Ik denk dat ik het nog weet.</div>
+          <div>Niet exact, maar als een gevoel.</div>
+          <div>Zodra ik probeer te kijken, verschuift het.</div>
+          <div>Sommige zinnen blijven even hangen.</div>
+          <div>Andere verdwijnen zonder aankondiging.</div>
+          <div>Ik lees trager dan daarnet.</div>
+          <div>Alsof aandacht moeite kost.</div>
+          <div>Warmte, huid, nabijheid.</div>
+          <div>Geen duidelijke beelden.</div>
+          <div>Alleen fragmenten.</div>
+          <div>Wat ik net zag, is al verder weg.</div>
+          <div>Herinneringen laten zich niet vasthouden.</div>
+          <div>Hoe dichter ik kom, hoe vager het wordt.</div>
+          <div>Mijn aandacht schuift verder.</div>
+          <div>Wat ik achterlaat, verdwijnt eerst.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const focusArea = document.getElementById("focusArea");
+
+    function updateFocus(e){
+      const rect = focusArea.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const xp = (x / rect.width) * 100;
+      const yp = (y / rect.height) * 100;
+
+      focusArea.style.setProperty("--mx", xp + "%");
+      focusArea.style.setProperty("--my", yp + "%");
+    }
+
+    focusArea.addEventListener("mousemove", updateFocus);
+  </script>
+</body>
+</html>
